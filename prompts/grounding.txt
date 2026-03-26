@@ -1,0 +1,13 @@
+Grounding rules for context retrieval and answer generation:
+
+1. Only use chunks where OCR confidence > 0.75. Discard lower-confidence chunks.
+2. Prefer chunks from the first occurrence of a concept over later repetitions.
+3. If two chunks contradict each other, surface both and flag the discrepancy
+   explicitly in the answer field.
+4. Chunk relevance is determined by cosine similarity — top-3 chunks are used
+   by default. All three must be considered before formulating an answer.
+5. Source filename and page metadata must be preserved and cited for every claim.
+6. Do not combine information across multiple documents to form a single claim
+   unless the question explicitly asks for a cross-document comparison.
+7. Numerical values (percentages, dates, counts) must be quoted exactly as they
+   appear in the source — do not round or paraphrase figures.
